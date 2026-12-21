@@ -1,846 +1,349 @@
 <!DOCTYPE html>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cosmique Avenue — Glow Naturally | Live Stock</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <script src="https://unpkg.com/lucide@latest"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
-            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
-          },
-          colors: {
-            ivory: '#FAF6F0',
-            blush: {
-              50: '#FDF8F7',
-              100: '#F6ECE9',
-              200: '#E8CFC8',
-              500: '#C98A7E',
-              600: '#A96B60',
-            },
-            ink: '#221F1D',
-          },
-          boxShadow: {
-            card: '0 8px 28px -12px rgba(34, 31, 29, 0.09)',
-            soft: '0 14px 36px -18px rgba(34, 31, 29, 0.14)',
-          },
-        },
-      },
-    };
-  </script>
-  <style>
-    body {
-      background-color: #FAF6F0;
-      color: #221F1D;
-      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-    }
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-    .toast-anim { animation: toastUp 0.25s ease-out forwards; }
-    @keyframes toastUp {
-      from { opacity: 0; transform: translate(-50%, 10px); }
-      to { opacity: 1; transform: translate(-50%, 0); }
-    }
-  </style>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Cosmique Avenue — Glow Naturally | Live Stock</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<script src="https://unpkg.com/lucide@latest"></script>
+<script>
+tailwind.config = {
+theme: {
+extend: {
+fontFamily: {
+serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+},
+colors: {
+ivory: '#FAF6F0',
+blush: { 50: '#FDF8F7', 100: '#F6ECE9', 200: '#E8CFC8', 500: '#C98A7E', 600: '#A96B60' },
+ink: '#221F1D',
+},
+boxShadow: {
+card: '0 8px 28px -12px rgba(34, 31, 29, 0.09)',
+soft: '0 14px 36px -18px rgba(34, 31, 29, 0.14)',
+},
+},
+},
+};
+</script>
+<style>
+body { background-color: #FAF6F0; color: #221F1D; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+.toast-anim { animation: toastUp 0.25s ease-out forwards; }
+@keyframes toastUp { from { opacity: 0; transform: translate(-50%, 10px); } to { opacity: 1; transform: translate(-50%, 0); } }
+</style>
 </head>
 <body class="min-h-screen antialiased selection:bg-blush-200 selection:text-ink">
-
-  <!-- Top Header -->
-  <header class="sticky top-0 z-30 bg-[#FAF6F0]/92 backdrop-blur-md border-b border-blush-200/80">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-3">
-      <a href="#" class="flex items-center gap-3 min-w-0">
-        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-blush-100 border border-blush-200 flex items-center justify-center shrink-0">
-          <span class="font-serif text-lg sm:text-xl font-semibold text-blush-600">CA</span>
-        </div>
-        <div class="min-w-0">
-          <div class="flex items-center gap-2">
-            <h1 class="font-serif text-xl sm:text-2xl font-semibold tracking-wide text-ink truncate">Cosmique Avenue</h1>
-            <span id="dataSourceBadge" class="hidden sm:inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-blush-100 text-blush-600 border border-blush-200">
-              Demo Mode
-            </span>
-          </div>
-          <p class="text-[11px] text-ink/65 truncate">Glow Naturally · Directly Shipped from Korea 🇰🇷</p>
-        </div>
-      </a>
-
-      <div class="flex items-center gap-2 shrink-0">
-        <button id="openGuideBtn" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-full text-xs sm:text-sm font-medium bg-blush-100 hover:bg-blush-200/80 text-ink border border-blush-200 transition-colors">
-          <i data-lucide="book-open" class="w-4 h-4 text-blush-600"></i>
-          <span class="hidden md:inline">How to Go Live</span>
-          <span class="md:hidden">Guide</span>
-        </button>
-        <button id="openSetupBtn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium bg-ink text-ivory hover:bg-ink/90 transition-colors shadow-xs">
-          <i data-lucide="sheet" class="w-4 h-4 text-blush-200"></i>
-          <span>Connect Sheet</span>
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <!-- Trust / Page Info Strip -->
-  <section class="bg-blush-50 border-b border-blush-200/70">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-ink/80">
-      <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
-        <span class="inline-flex items-center gap-1.5 font-medium">
-          <i data-lucide="plane" class="w-3.5 h-3.5 text-blush-600"></i> Directly Shipped from Korea 🇰🇷
-        </span>
-        <span class="inline-flex items-center gap-1.5 font-medium">
-          <i data-lucide="shield-check" class="w-3.5 h-3.5 text-blush-600"></i> 100% Authentic Products
-        </span>
-        <span class="inline-flex items-center gap-1.5">
-          <i data-lucide="map-pin" class="w-3.5 h-3.5 text-blush-600"></i> Serving Dhaka &amp; Chittagong
-        </span>
-      </div>
-      <div class="flex items-center gap-2">
-        <span id="mobileSourceBadge" class="sm:hidden inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-medium bg-blush-100 text-blush-600 border border-blush-200">
-          Demo Mode
-        </span>
-        <button id="refreshSheetBtn" class="inline-flex items-center gap-1 text-[11px] font-medium text-blush-600 hover:text-ink transition-colors">
-          <i data-lucide="refresh-cw" class="w-3 h-3"></i> Sync
-        </button>
-      </div>
-    </div>
-  </section>
-
-  <!-- Local Preview Banner (Only shown when toggled ON) -->
-  <div id="localPreviewBanner" class="hidden bg-amber-50 border-b border-amber-200 text-amber-950">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
-      <div class="flex items-center gap-2 font-medium">
-        <i data-lucide="eye" class="w-4 h-4 text-amber-700"></i>
-        <span>Local Preview Only (Not Live for Customers) — edits here only stay in this browser.</span>
-      </div>
-      <div class="flex items-center gap-2">
-        <button id="addLocalItemBtn" class="px-3 py-1 rounded-full bg-amber-900 text-ivory font-medium hover:bg-amber-800">
-          + Add Preview Item
-        </button>
-        <button id="exitLocalPreviewBtn" class="px-2.5 py-1 rounded-full border border-amber-300 hover:bg-amber-100">
-          Exit
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Hero Section -->
-  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
-    <section class="rounded-3xl bg-gradient-to-br from-blush-50 via-ivory to-blush-100/80 border border-blush-200/80 p-6 sm:p-10 mb-8 shadow-soft">
-      <div class="max-w-2xl">
-        <p class="text-[11px] font-semibold uppercase tracking-[0.22em] text-blush-600 mb-2">
-          Live Stock Catalog · BDT (৳)
-        </p>
-        <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-ink leading-[1.08] mb-3">
-          Glow Naturally
-        </h2>
-        <p class="text-sm sm:text-base text-ink/75 leading-relaxed mb-5">
-          Directly Shipped from Korea 🇰🇷. Beyond fairness. We don&apos;t sell whiteness — we focus on healthy skin barriers, calm hydration, and honest live stock.
-        </p>
-        <div class="flex flex-wrap items-center gap-2.5">
-          <button id="downloadCsvBtn" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white hover:bg-blush-50 text-ink border border-blush-200 transition-colors">
-            <i data-lucide="download" class="w-4 h-4 text-blush-600"></i>
-            Download CSV Template
-          </button>
-          <button id="copyHeaderBtn" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white hover:bg-blush-50 text-ink border border-blush-200 transition-colors">
-            <i data-lucide="copy" class="w-4 h-4 text-blush-600"></i>
-            Copy Sheet Headers
-          </button>
-          <button id="toggleLocalPreviewBtn" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-sm font-medium text-ink/75 hover:text-ink underline underline-offset-4">
-            Local Preview Editor
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- Search & Filters -->
-    <section class="space-y-3.5 mb-7">
-      <div class="flex flex-col sm:flex-row gap-3 sm:items-center justify-between">
-        <div class="relative flex-1 max-w-md">
-          <i data-lucide="search" class="w-4 h-4 text-ink/45 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-          <input
-            id="searchInput"
-            type="search"
-            placeholder="Search K-beauty products (e.g. SKIN1004, Relief Sun, Anua)..."
-            class="w-full pl-10 pr-4 py-2.5 rounded-full bg-white border border-blush-200 text-sm text-ink placeholder:text-ink/45 focus:outline-none focus:ring-2 focus:ring-blush-500/40"
-          />
-        </div>
-        <div class="flex items-center gap-2 text-xs text-ink/70">
-          <span id="countSummary" class="font-medium text-ink">0 items</span>
-          <span>·</span>
-          <span id="lastSyncedLabel">Demo catalog</span>
-        </div>
-      </div>
-
-      <!-- Category Pills -->
-      <div id="categoryPills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
-
-      <!-- Stock Pills -->
-      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
-        <button data-stock="All" class="stock-pill px-3.5 py-1.5 rounded-full text-xs font-medium bg-ink text-ivory">All Stock</button>
-        <button data-stock="In Stock" class="stock-pill px-3.5 py-1.5 rounded-full text-xs font-medium bg-white text-ink/80 border border-blush-200 hover:bg-blush-50">In Stock</button>
-        <button data-stock="Out of Stock" class="stock-pill px-3.5 py-1.5 rounded-full text-xs font-medium bg-white text-ink/80 border border-blush-200 hover:bg-blush-50">Out of Stock</button>
-        <button data-stock="Coming Soon" class="stock-pill px-3.5 py-1.5 rounded-full text-xs font-medium bg-white text-ink/80 border border-blush-200 hover:bg-blush-50">Coming Soon</button>
-      </div>
-    </section>
-
-    <!-- Error / Notice Bar -->
-    <div id="statusNotice" class="hidden mb-6 rounded-2xl px-4 py-3 text-xs sm:text-sm bg-blush-100 border border-blush-200 text-ink flex items-center justify-between gap-3">
-      <span id="statusNoticeText"></span>
-      <button onclick="document.getElementById('statusNotice').classList.add('hidden')" class="text-ink/60 hover:text-ink">
-        <i data-lucide="x" class="w-4 h-4"></i>
-      </button>
-    </div>
-
-    <!-- Product Grid -->
-    <section id="productGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5"></section>
-
-    <!-- Empty State -->
-    <div id="emptyState" class="hidden text-center py-16 px-4 rounded-3xl bg-white/80 border border-blush-200">
-      <p class="font-serif text-2xl text-ink mb-1">No matching products</p>
-      <p class="text-sm text-ink/60 mb-4">Try another keyword, category, or stock filter.</p>
-      <button id="resetFiltersBtn" class="px-4 py-2 rounded-full text-xs font-medium bg-ink text-ivory">Reset Filters</button>
-    </div>
-  </main>
-
-  <!-- Footer -->
-  <footer class="border-t border-blush-200/80 bg-blush-50/70 py-8 px-4 text-center text-xs text-ink/65">
-    <p class="font-serif text-lg text-ink">Cosmique Avenue</p>
-    <p class="mt-0.5">Glow Naturally · Serving Dhaka, Savar, Ashulia &amp; Chattogram</p>
-  </footer>
-
-  <!-- Setup / Connect Sheet Modal -->
-  <div id="setupModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-ink/45 backdrop-blur-xs">
-    <div class="bg-ivory rounded-3xl max-w-lg w-full p-6 border border-blush-200 shadow-2xl max-h-[90vh] overflow-y-auto">
-      <div class="flex items-center justify-between pb-3 mb-4 border-b border-blush-200">
-        <div>
-          <h3 class="font-serif text-2xl font-semibold text-ink">Connect Google Sheet &amp; Order Links</h3>
-          <p class="text-xs text-ink/65">Saved in this browser for quick live syncing</p>
-        </div>
-        <button id="closeSetupBtn" class="p-2 -mr-2 rounded-full hover:bg-blush-100">
-          <i data-lucide="x" class="w-5 h-5"></i>
-        </button>
-      </div>
-
-      <form id="setupForm" class="space-y-4">
-        <div>
-          <label class="block text-xs font-semibold text-ink mb-1">Published Google Sheets CSV URL</label>
-          <input
-            id="sheetCsvInput"
-            type="url"
-            placeholder="https://docs.google.com/spreadsheets/d/e/.../pub?output=csv"
-            class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-blush-200 text-sm focus:outline-none focus:ring-2 focus:ring-blush-500/40"
-          />
-          <p class="text-[11px] text-ink/60 mt-1">Leave blank to use Demo Mode (sample K-beauty items).</p>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs font-semibold text-ink mb-1">WhatsApp Number (with country code)</label>
-            <input
-              id="whatsappInput"
-              type="text"
-              placeholder="8801700000000"
-              class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-blush-200 text-sm focus:outline-none focus:ring-2 focus:ring-blush-500/40"
-            />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-ink mb-1">Messenger Username / Page Slug</label>
-            <input
-              id="messengerInput"
-              type="text"
-              placeholder="CosmiqueAvenueBD"
-              class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-blush-200 text-sm focus:outline-none focus:ring-2 focus:ring-blush-500/40"
-            />
-          </div>
-        </div>
-
-        <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
-          <button type="button" id="clearSheetBtn" class="px-3.5 py-2 rounded-full text-xs font-medium border border-blush-200 text-ink/80 hover:bg-blush-100">
-            Use Demo Data
-          </button>
-          <div class="flex items-center gap-2">
-            <button type="button" id="cancelSetupBtn" class="px-4 py-2 rounded-full text-xs font-medium border border-blush-200 hover:bg-blush-100">
-              Cancel
-            </button>
-            <button type="submit" class="px-5 py-2 rounded-full text-xs font-medium bg-ink text-ivory hover:bg-ink/90">
-              Save &amp; Sync
-            </button>
-          </div>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- How to Go Live Modal (Bangla Steps) -->
-  <div id="guideModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-ink/45 backdrop-blur-xs">
-    <div class="bg-ivory rounded-3xl max-w-xl w-full p-6 border border-blush-200 shadow-2xl max-h-[90vh] overflow-y-auto">
-      <div class="flex items-center justify-between pb-3 mb-4 border-b border-blush-200">
-        <div>
-          <h3 class="font-serif text-2xl font-semibold text-ink">কিভাবে লাইভে যাবেন (Step-by-Step)</h3>
-          <p class="text-xs text-ink/65">Google Sheets + CSV + GitHub Pages / Cloudflare Pages</p>
-        </div>
-        <button id="closeGuideBtn" class="p-2 -mr-2 rounded-full hover:bg-blush-100">
-          <i data-lucide="x" class="w-5 h-5"></i>
-        </button>
-      </div>
-
-      <div class="space-y-4 text-sm text-ink/85 leading-relaxed">
-        <div class="p-4 rounded-2xl bg-white border border-blush-200">
-          <p class="font-semibold text-ink mb-1">১. Google Sheets-এ প্রোডাক্ট লিস্ট বানান</p>
-          <p class="text-xs text-ink/75">
-            উপরের <strong>Copy Sheet Headers</strong> বা <strong>Download CSV Template</strong> ব্যবহার করে Google Sheets-এ এই কলামগুলো রাখুন:
-            <code class="block mt-1.5 p-2 rounded-lg bg-blush-50 text-[11px] overflow-x-auto">product_name,category,price_bdt,qty,status,image_url,note</code>
-          </p>
-        </div>
-
-        <div class="p-4 rounded-2xl bg-white border border-blush-200">
-          <p class="font-semibold text-ink mb-1">২. CSV হিসেবে Publish to web করুন</p>
-          <p class="text-xs text-ink/75">
-            Google Sheets-এ <strong>File &gt; Share &gt; Publish to web</strong>-এ গিয়ে Sheet সিলেক্ট করুন, ফরম্যাট হিসেবে <strong>Comma-separated values (.csv)</strong> বেছে নিয়ে Publish করুন। পাওয়া CSV লিংকটি <strong>Connect Sheet</strong>-এ বসান।
-          </p>
-        </div>
-
-        <div class="p-4 rounded-2xl bg-white border border-blush-200">
-          <p class="font-semibold text-ink mb-1">৩. GitHub Pages বা Cloudflare Pages-এ হোস্ট করুন</p>
-          <p class="text-xs text-ink/75">
-            এই ফাইলটির নাম <code class="px-1.5 py-0.5 rounded bg-blush-50">index.html</code> রেখে আপনার রিপোজিটরি বা Cloudflare Pages-এ আপলোড করুন। এরপর যে লিংক পাবেন, সেটাই পেজের Bio, WhatsApp ও Messenger-এ শেয়ার করবেন।
-          </p>
-        </div>
-
-        <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-amber-950">
-          <strong>মনে রাখবেন:</strong> <em>Local Preview Editor</em> শুধু আপনার নিজের ফোনে/ব্রাউজারে টেস্ট করার জন্য—কাস্টমারদের লাইভ স্টক বদলাতে হলে Google Sheets আপডেট করুন।
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Add Local Preview Item Modal -->
-  <div id="addLocalModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-ink/45 backdrop-blur-xs">
-    <div class="bg-ivory rounded-3xl max-w-md w-full p-6 border border-blush-200 shadow-2xl">
-      <div class="flex items-center justify-between pb-3 mb-4 border-b border-blush-200">
-        <div>
-          <h3 class="font-serif text-2xl font-semibold text-ink">Add Local Preview Item</h3>
-          <p class="text-xs text-amber-800">Local Preview Only (Not Live for Customers)</p>
-        </div>
-        <button id="closeAddLocalBtn" class="p-2 -mr-2 rounded-full hover:bg-blush-100">
-          <i data-lucide="x" class="w-5 h-5"></i>
-        </button>
-      </div>
-      <form id="addLocalForm" class="space-y-3">
-        <input id="locName" required placeholder="Product Name" class="w-full px-3.5 py-2 rounded-xl bg-white border border-blush-200 text-sm" />
-        <div class="grid grid-cols-2 gap-2.5">
-          <select id="locCategory" class="px-3 py-2 rounded-xl bg-white border border-blush-200 text-sm">
-            <option>Sunscreen</option>
-            <option>Serum &amp; Ampoule</option>
-            <option>Toner</option>
-            <option>Essence</option>
-            <option>Moisturizer</option>
-            <option>Cleanser</option>
-          </select>
-          <select id="locStatus" class="px-3 py-2 rounded-xl bg-white border border-blush-200 text-sm">
-            <option>In Stock</option>
-            <option>Out of Stock</option>
-            <option>Coming Soon</option>
-          </select>
-        </div>
-        <div class="grid grid-cols-2 gap-2.5">
-          <input id="locPrice" type="number" min="0" required placeholder="Price (BDT)" class="px-3.5 py-2 rounded-xl bg-white border border-blush-200 text-sm" />
-          <input id="locQty" type="number" min="0" value="5" placeholder="Qty" class="px-3.5 py-2 rounded-xl bg-white border border-blush-200 text-sm" />
-        </div>
-        <input id="locImage" type="url" placeholder="Image URL (optional)" class="w-full px-3.5 py-2 rounded-xl bg-white border border-blush-200 text-sm" />
-        <input id="locNote" placeholder="Short note (optional)" class="w-full px-3.5 py-2 rounded-xl bg-white border border-blush-200 text-sm" />
-        <div class="flex justify-end gap-2 pt-2">
-          <button type="button" id="cancelAddLocalBtn" class="px-4 py-2 rounded-full text-xs border border-blush-200">Cancel</button>
-          <button type="submit" class="px-5 py-2 rounded-full text-xs bg-ink text-ivory font-medium">Add Preview Item</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- Toast -->
-  <div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-ink text-ivory text-xs font-medium shadow-xl toast-anim">
-    <span id="toastText">Copied!</span>
-  </div>
-
-  <script>
-    const CSV_HEADERS = 'product_name,category,price_bdt,qty,status,image_url,note';
-    const STORAGE_CONFIG_KEY = 'cosmique_config_v1';
-    const STORAGE_LOCAL_KEY = 'cosmique_local_preview_v1';
-
-    const CATEGORIES = ['All', 'Sunscreen', 'Serum & Ampoule', 'Toner', 'Essence', 'Moisturizer', 'Cleanser'];
-
-    const DEMO_PRODUCTS = [
-      {
-        product_name: 'SKIN1004 Madagascar Centella Ampoule (100ml)',
-        category: 'Serum & Ampoule',
-        price_bdt: 1650,
-        qty: 14,
-        status: 'In Stock',
-        image_url: 'https://images.unsplash.com/photo-1617897903246-719242758050?auto=format&fit=crop&w=600&q=80',
-        note: 'Calming barrier care'
-      },
-      {
-        product_name: 'Beauty of Joseon Relief Sun: Rice + Probiotics',
-        category: 'Sunscreen',
-        price_bdt: 1380,
-        qty: 9,
-        status: 'In Stock',
-        image_url: 'https://images.unsplash.com/photo-1556228578-8c89e6adf883?auto=format&fit=crop&w=600&q=80',
-        note: 'SPF50+ PA++++ · No white cast'
-      },
-      {
-        product_name: 'Anua Heartleaf 77% Soothing Toner',
-        category: 'Toner',
-        price_bdt: 1750,
-        qty: 0,
-        status: 'Out of Stock',
-        image_url: 'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=600&q=80',
-        note: 'Next Korea batch arriving soon'
-      },
-      {
-        product_name: 'COSRX Advanced Snail 96 Mucin Power Essence',
-        category: 'Essence',
-        price_bdt: 1490,
-        qty: 6,
-        status: 'In Stock',
-        image_url: 'https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?auto=format&fit=crop&w=600&q=80',
-        note: 'Deep hydration & bounce'
-      },
-      {
-        product_name: 'Round Lab Birch Juice Moisturizing Cream',
-        category: 'Moisturizer',
-        price_bdt: 1890,
-        qty: 0,
-        status: 'Coming Soon',
-        image_url: 'https://images.unsplash.com/photo-1570194065650-d99fb4b8ccb0?auto=format&fit=crop&w=600&q=80',
-        note: 'Pre-order open on inbox'
-      },
-      {
-        product_name: 'Round Lab 1025 Dokdo Cleanser',
-        category: 'Cleanser',
-        price_bdt: 1290,
-        qty: 11,
-        status: 'In Stock',
-        image_url: 'https://images.unsplash.com/photo-1608248597279-f99d160bfcbc?auto=format&fit=crop&w=600&q=80',
-        note: 'Gentle low-pH daily wash'
-      }
-    ];
-
-    let config = loadConfig();
-    let products = [...DEMO_PRODUCTS];
-    let isLiveSheet = false;
-    let isLocalPreview = false;
-    let activeCategory = 'All';
-    let activeStock = 'All';
-    let searchQuery = '';
-
-    function loadConfig() {
-      try {
-        const raw = localStorage.getItem(STORAGE_CONFIG_KEY);
-        if (raw) return { sheetCsvUrl: '', whatsapp: '8801700000000', messenger: '', ...JSON.parse(raw) };
-      } catch (_) {}
-      return { sheetCsvUrl: '', whatsapp: '8801700000000', messenger: '' };
-    }
-
-    function saveConfig() {
-      try { localStorage.setItem(STORAGE_CONFIG_KEY, JSON.stringify(config)); } catch (_) {}
-    }
-
-    function showToast(msg) {
-      const el = document.getElementById('toast');
-      document.getElementById('toastText').textContent = msg;
-      el.classList.remove('hidden');
-      clearTimeout(showToast._t);
-      showToast._t = setTimeout(() => el.classList.add('hidden'), 2200);
-    }
-
-    function showNotice(msg) {
-      const bar = document.getElementById('statusNotice');
-      document.getElementById('statusNoticeText').textContent = msg;
-      bar.classList.remove('hidden');
-    }
-
-    function formatBDT(n) {
-      const num = Number(n || 0);
-      return '৳' + num.toLocaleString('en-US');
-    }
-
-    // Simple RFC-4180 CSV parser
-    function parseCSV(text) {
-      const rows = [];
-      let row = [], cell = '', inQuotes = false;
-      for (let i = 0; i < text.length; i++) {
-        const ch = text[i], next = text[i + 1];
-        if (ch === '"' && inQuotes && next === '"') { cell += '"'; i++; continue; }
-        if (ch === '"') { inQuotes = !inQuotes; continue; }
-        if (ch === ',' && !inQuotes) { row.push(cell.trim()); cell = ''; continue; }
-        if ((ch === '\n' || ch === '\r') && !inQuotes) {
-          if (ch === '\r' && next === '\n') i++;
-          row.push(cell.trim());
-          if (row.some(c => c !== '')) rows.push(row);
-          row = []; cell = ''; continue;
-        }
-        cell += ch;
-      }
-      if (cell.length || row.length) {
-        row.push(cell.trim());
-        if (row.some(c => c !== '')) rows.push(row);
-      }
-      if (rows.length < 2) return [];
-      const headers = rows[0].map(h => h.toLowerCase().replace(/\s+/g, '_'));
-      return rows.slice(1).map((r, idx) => {
-        const obj = {};
-        headers.forEach((h, i) => { obj[h] = r[i] ?? ''; });
-        return {
-          id: 'row_' + idx,
-          product_name: obj.product_name || 'Untitled Product',
-          category: obj.category || 'Serum & Ampoule',
-          price_bdt: Number(String(obj.price_bdt || '0').replace(/[^0-9.]/g, '')) || 0,
-          qty: Number(String(obj.qty || '0').replace(/[^0-9]/g, '')) || 0,
-          status: obj.status || 'In Stock',
-          image_url: obj.image_url || '',
-          note: obj.note || ''
-        };
-      });
-    }
-
-    async function syncProducts() {
-      if (isLocalPreview) {
-        try {
-          const saved = JSON.parse(localStorage.getItem(STORAGE_LOCAL_KEY) || 'null');
-          if (Array.isArray(saved) && saved.length) {
-            products = saved;
-          } else {
-            products = DEMO_PRODUCTS.map((p, i) => ({ ...p, id: 'loc_' + i }));
-          }
-        } catch (_) {
-          products = DEMO_PRODUCTS.map((p, i) => ({ ...p, id: 'loc_' + i }));
-        }
-        isLiveSheet = false;
-        updateBadges('Local Preview Only');
-        document.getElementById('lastSyncedLabel').textContent = 'Not live for customers';
-        renderAll();
-        return;
-      }
-
-      if (!config.sheetCsvUrl) {
-        products = DEMO_PRODUCTS.map((p, i) => ({ ...p, id: 'demo_' + i }));
-        isLiveSheet = false;
-        updateBadges('Demo Mode');
-        document.getElementById('lastSyncedLabel').textContent = 'Sample K-beauty catalog';
-        renderAll();
-        return;
-      }
-
-      try {
-        const sep = config.sheetCsvUrl.includes('?') ? '&' : '?';
-        const res = await fetch(`${config.sheetCsvUrl}${sep}_t=${Date.now()}`, { cache: 'no-store' });
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        const csvText = await res.text();
-        const parsed = parseCSV(csvText);
-        if (!parsed.length) throw new Error('Empty CSV rows');
-        products = parsed;
-        isLiveSheet = true;
-        updateBadges('Live Sheet Connected');
-        document.getElementById('lastSyncedLabel').textContent = 'Synced ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-        document.getElementById('statusNotice').classList.add('hidden');
-      } catch (err) {
-        isLiveSheet = false;
-        updateBadges('Demo Fallback');
-        showNotice('Could not read the Google Sheet CSV. Showing sample items — check that the sheet is published as CSV.');
-        products = DEMO_PRODUCTS.map((p, i) => ({ ...p, id: 'demo_' + i }));
-      }
-      renderAll();
-    }
-
-    function updateBadges(label) {
-      const d = document.getElementById('dataSourceBadge');
-      const m = document.getElementById('mobileSourceBadge');
-      d.textContent = label;
-      m.textContent = label;
-      const cls = isLiveSheet
-        ? 'inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-emerald-50 text-emerald-800 border border-emerald-200'
-        : 'inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-blush-100 text-blush-600 border border-blush-200';
-      d.className = 'hidden sm:' + cls;
-      m.className = 'sm:hidden ' + cls;
-    }
-
-    function renderCategoryPills() {
-      const wrap = document.getElementById('categoryPills');
-      wrap.innerHTML = CATEGORIES.map(cat => {
-        const active = activeCategory === cat;
-        return `<button data-cat="${cat}" class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-colors ${
-          active ? 'bg-blush-500 text-white' : 'bg-white text-ink/80 border border-blush-200 hover:bg-blush-50'
-        }">${cat}</button>`;
-      }).join('');
-      wrap.querySelectorAll('.cat-pill').forEach(btn => {
-        btn.addEventListener('click', () => {
-          activeCategory = btn.dataset.cat;
-          renderAll();
-        });
-      });
-    }
-
-    function stockBadge(status) {
-      const s = (status || '').toLowerCase();
-      if (s.includes('out')) {
-        return '<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-rose-50 text-rose-700 border border-rose-200">Out of Stock</span>';
-      }
-      if (s.includes('soon') || s.includes('pre')) {
-        return '<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-50 text-amber-800 border border-amber-200">Coming Soon</span>';
-      }
-      return '<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200">In Stock</span>';
-    }
-
-    function buildOrderLinks(item) {
-      const msg = encodeURIComponent(`Hi Cosmique Avenue! I'd like to order: ${item.product_name} (${formatBDT(item.price_bdt)})`);
-      const waPhone = (config.whatsapp || '').replace(/[^0-9]/g, '');
-      const waUrl = waPhone ? `https://wa.me/${waPhone}?text=${msg}` : '#';
-      const slug = (config.messenger || '').trim().replace(/^@/, '');
-      const fbUrl = slug ? `https://m.me/${encodeURIComponent(slug)}` : 'https://www.facebook.com/';
-      return { waUrl, fbUrl };
-    }
-
-    function renderGrid() {
-      const q = searchQuery.trim().toLowerCase();
-      const filtered = products.filter(p => {
-        const matchCat = activeCategory === 'All' || (p.category || '').toLowerCase() === activeCategory.toLowerCase();
-        const matchStock = activeStock === 'All' || (p.status || '').toLowerCase() === activeStock.toLowerCase();
-        const matchSearch = !q ||
-          (p.product_name || '').toLowerCase().includes(q) ||
-          (p.category || '').toLowerCase().includes(q) ||
-          (p.note || '').toLowerCase().includes(q);
-        return matchCat && matchStock && matchSearch;
-      });
-
-      document.getElementById('countSummary').textContent = `${filtered.length} ${filtered.length === 1 ? 'item' : 'items'}`;
-      const grid = document.getElementById('productGrid');
-      const empty = document.getElementById('emptyState');
-
-      if (!filtered.length) {
-        grid.innerHTML = '';
-        empty.classList.remove('hidden');
-        return;
-      }
-      empty.classList.add('hidden');
-
-      grid.innerHTML = filtered.map(item => {
-        const fallback = `https://placehold.co/600x600/F6ECE9/A96B60?text=${encodeURIComponent(item.category || 'K-Beauty')}`;
-        const { waUrl, fbUrl } = buildOrderLinks(item);
-        const isOut = (item.status || '').toLowerCase().includes('out');
-
-        const localControls = isLocalPreview ? `
-          <div class="mt-3 pt-2.5 border-t border-dashed border-amber-300 flex items-center justify-between gap-1.5 text-[11px]">
-            <button onclick="cycleLocalStatus('${item.id}')" class="px-2 py-1 rounded-lg bg-amber-50 text-amber-900 border border-amber-200 font-medium">
-              Toggle Stock
-            </button>
-            <button onclick="deleteLocalItem('${item.id}')" class="px-2 py-1 rounded-lg bg-rose-50 text-rose-700 border border-rose-200">
-              Delete
-            </button>
-          </div>
-        ` : '';
-
-        return `
-          <article class="bg-white rounded-2xl p-3 border border-blush-200/80 shadow-card flex flex-col justify-between">
-            <div>
-              <div class="relative aspect-square rounded-xl overflow-hidden bg-blush-50 mb-3">
-                <img
-                  src="${item.image_url || fallback}"
-                  onerror="this.onerror=null;this.src='${fallback}';"
-                  alt="${item.product_name}"
-                  class="w-full h-full object-cover ${isOut ? 'opacity-65' : ''}"
-                />
-                <div class="absolute top-2 left-2">${stockBadge(item.status)}</div>
-              </div>
-              <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-blush-600 truncate">${item.category || 'K-Beauty'}</p>
-              <h3 class="text-xs sm:text-sm font-semibold text-ink leading-snug line-clamp-2 mt-0.5 min-h-[2.4rem]">${item.product_name}</h3>
-              ${item.note ? `<p class="text-[11px] text-ink/60 truncate mt-0.5">${item.note}</p>` : ''}
-              <div class="flex items-baseline justify-between gap-2 mt-2">
-                <span class="font-serif text-xl font-semibold text-ink">${formatBDT(item.price_bdt)}</span>
-                <span class="text-[11px] text-ink/60">Qty: ${item.qty}</span>
-              </div>
-            </div>
-
-            <div class="mt-3 pt-2.5 border-t border-blush-100 grid grid-cols-2 gap-1.5">
-              <a href="${waUrl}" target="_blank" rel="noopener noreferrer"
-                 class="py-2 px-2 rounded-full text-[11px] font-medium text-center bg-ink text-ivory hover:bg-blush-600 transition-colors truncate">
-                WhatsApp
-              </a>
-              <a href="${fbUrl}" target="_blank" rel="noopener noreferrer"
-                 class="py-2 px-2 rounded-full text-[11px] font-medium text-center bg-blush-100 text-ink hover:bg-blush-200 transition-colors truncate">
-                Messenger
-              </a>
-            </div>
-            ${localControls}
-          </article>
-        `;
-      }).join('');
-
-      lucide.createIcons();
-    }
-
-    function renderAll() {
-      renderCategoryPills();
-      document.querySelectorAll('.stock-pill').forEach(btn => {
-        const active = btn.dataset.stock === activeStock;
-        btn.className = `stock-pill px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors ${
-          active ? 'bg-ink text-ivory' : 'bg-white text-ink/80 border border-blush-200 hover:bg-blush-50'
-        }`;
-      });
-      renderGrid();
-    }
-
-    // Local preview helpers
-    window.cycleLocalStatus = function(id) {
-      const order = ['In Stock', 'Out of Stock', 'Coming Soon'];
-      products = products.map(p => {
-        if (p.id !== id) return p;
-        const next = order[(order.indexOf(p.status) + 1) % order.length];
-        return { ...p, status: next, qty: next === 'Out of Stock' ? 0 : Math.max(1, p.qty || 5) };
-      });
-      localStorage.setItem(STORAGE_LOCAL_KEY, JSON.stringify(products));
-      renderGrid();
-      showToast('Preview status updated');
-    };
-
-    window.deleteLocalItem = function(id) {
-      products = products.filter(p => p.id !== id);
-      localStorage.setItem(STORAGE_LOCAL_KEY, JSON.stringify(products));
-      renderGrid();
-      showToast('Removed from local preview');
-    };
-
-    // Modals & Buttons
-    const setupModal = document.getElementById('setupModal');
-    const guideModal = document.getElementById('guideModal');
-    const addLocalModal = document.getElementById('addLocalModal');
-
-    document.getElementById('openSetupBtn').addEventListener('click', () => {
-      document.getElementById('sheetCsvInput').value = config.sheetCsvUrl || '';
-      document.getElementById('whatsappInput').value = config.whatsapp || '';
-      document.getElementById('messengerInput').value = config.messenger || '';
-      setupModal.classList.remove('hidden'); setupModal.classList.add('flex');
-    });
-    const closeSetup = () => { setupModal.classList.add('hidden'); setupModal.classList.remove('flex'); };
-    document.getElementById('closeSetupBtn').addEventListener('click', closeSetup);
-    document.getElementById('cancelSetupBtn').addEventListener('click', closeSetup);
-
-    document.getElementById('setupForm').addEventListener('submit', e => {
-      e.preventDefault();
-      config.sheetCsvUrl = document.getElementById('sheetCsvInput').value.trim();
-      config.whatsapp = document.getElementById('whatsappInput').value.trim();
-      config.messenger = document.getElementById('messengerInput').value.trim();
-      saveConfig();
-      isLocalPreview = false;
-      document.getElementById('localPreviewBanner').classList.add('hidden');
-      closeSetup();
-      syncProducts();
-      showToast('Saved & syncing...');
-    });
-
-    document.getElementById('clearSheetBtn').addEventListener('click', () => {
-      config.sheetCsvUrl = '';
-      document.getElementById('sheetCsvInput').value = '';
-      saveConfig();
-      closeSetup();
-      syncProducts();
-      showToast('Switched to Demo Mode');
-    });
-
-    document.getElementById('openGuideBtn').addEventListener('click', () => {
-      guideModal.classList.remove('hidden'); guideModal.classList.add('flex');
-    });
-    document.getElementById('closeGuideBtn').addEventListener('click', () => {
-      guideModal.classList.add('hidden'); guideModal.classList.remove('flex');
-    });
-
-    document.getElementById('refreshSheetBtn').addEventListener('click', syncProducts);
-
-    document.getElementById('downloadCsvBtn').addEventListener('click', () => {
-      const lines = [CSV_HEADERS, ...DEMO_PRODUCTS.map(p =>
-        [p.product_name, p.category, p.price_bdt, p.qty, p.status, p.image_url, p.note]
-          .map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')
-      )];
-      const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'cosmique-avenue-stock-template.csv';
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast('Downloaded CSV template');
-    });
-
-    document.getElementById('copyHeaderBtn').addEventListener('click', () => {
-      const ta = document.createElement('textarea');
-      ta.value = CSV_HEADERS;
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand('copy');
-      document.body.removeChild(ta);
-      showToast('Copied CSV headers');
-    });
-
-    const enableLocalPreview = () => {
-      isLocalPreview = true;
-      document.getElementById('localPreviewBanner').classList.remove('hidden');
-      syncProducts();
-    };
-    const exitLocalPreview = () => {
-      isLocalPreview = false;
-      document.getElementById('localPreviewBanner').classList.add('hidden');
-      syncProducts();
-    };
-    document.getElementById('toggleLocalPreviewBtn').addEventListener('click', enableLocalPreview);
-    document.getElementById('exitLocalPreviewBtn').addEventListener('click', exitLocalPreview);
-
-    document.getElementById('addLocalItemBtn').addEventListener('click', () => {
-      addLocalModal.classList.remove('hidden'); addLocalModal.classList.add('flex');
-    });
-    const closeAddLocal = () => { addLocalModal.classList.add('hidden'); addLocalModal.classList.remove('flex'); };
-    document.getElementById('closeAddLocalBtn').addEventListener('click', closeAddLocal);
-    document.getElementById('cancelAddLocalBtn').addEventListener('click', closeAddLocal);
-
-    document.getElementById('addLocalForm').addEventListener('submit', e => {
-      e.preventDefault();
-      const newItem = {
-        id: 'loc_' + Date.now(),
-        product_name: document.getElementById('locName').value.trim(),
-        category: document.getElementById('locCategory').value,
-        status: document.getElementById('locStatus').value,
-        price_bdt: Number(document.getElementById('locPrice').value) || 0,
-        qty: Number(document.getElementById('locQty').value) || 0,
-        image_url: document.getElementById('locImage').value.trim(),
-        note: document.getElementById('locNote').value.trim()
-      };
-      products = [newItem, ...products];
-      localStorage.setItem(STORAGE_LOCAL_KEY, JSON.stringify(products));
-      closeAddLocal();
-      e.target.reset();
-      renderGrid();
-      showToast('Added to local preview');
-    });
-
-    document.querySelectorAll('.stock-pill').forEach(btn => {
-      btn.addEventListener('click', () => { activeStock = btn.dataset.stock; renderAll(); });
-    });
-    document.getElementById('searchInput').addEventListener('input', e => {
-      searchQuery = e.target.value;
-      renderGrid();
-    });
-    document.getElementById('resetFiltersBtn').addEventListener('click', () => {
-      activeCategory = 'All'; activeStock = 'All'; searchQuery = '';
-      document.getElementById('searchInput').value = '';
-      renderAll();
-    });
-
-    document.addEventListener('DOMContentLoaded', () => {
-      syncProducts();
-      lucide.createIcons();
-    });
-  </script>
+<header class="sticky top-0 z-30 bg-[#FAF6F0]/92 backdrop-blur-md border-b border-blush-200/80">
+<div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-3">
+<a href="#" class="flex items-center gap-3 min-w-0">
+<div class="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-blush-100 border border-blush-200 flex items-center justify-center shrink-0">
+<span class="font-serif text-lg sm:text-xl font-semibold text-blush-600">CA</span>
+</div>
+<div class="min-w-0">
+<div class="flex items-center gap-2">
+<h1 class="font-serif text-xl sm:text-2xl font-semibold tracking-wide text-ink truncate">Cosmique Avenue</h1>
+<span id="dataSourceBadge" class="hidden sm:inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-blush-100 text-blush-600 border border-blush-200">Demo Mode</span>
+</div>
+<p class="text-[11px] text-ink/65 truncate">Glow Naturally · Directly Shipped from Korea</p>
+</div>
+</a>
+<div class="flex items-center gap-2 shrink-0">
+<button id="openGuideBtn" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-full text-xs sm:text-sm font-medium bg-blush-100 hover:bg-blush-200/80 text-ink border border-blush-200 transition-colors">
+<i data-lucide="book-open" class="w-4 h-4 text-blush-600"></i><span class="hidden md:inline">How to Go Live</span><span class="md:hidden">Guide</span>
+</button>
+<button id="openSetupBtn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium bg-ink text-ivory hover:bg-ink/90 transition-colors shadow-xs">
+<i data-lucide="sheet" class="w-4 h-4 text-blush-200"></i><span>Connect Sheet</span>
+</button>
+</div>
+</div>
+</header>
+
+<section class="bg-blush-50 border-b border-blush-200/70">
+<div class="max-w-6xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-ink/80">
+<div class="flex flex-wrap items-center gap-x-4 gap-y-1">
+<span class="inline-flex items-center gap-1.5 font-medium"><i data-lucide="plane" class="w-3.5 h-3.5 text-blush-600"></i> Directly Shipped from Korea</span>
+<span class="inline-flex items-center gap-1.5 font-medium"><i data-lucide="shield-check" class="w-3.5 h-3.5 text-blush-600"></i> 100% Authentic Products</span>
+<span class="inline-flex items-center gap-1.5"><i data-lucide="map-pin" class="w-3.5 h-3.5 text-blush-600"></i> Serving Dhaka &amp; Chittagong</span>
+</div>
+<div class="flex items-center gap-2">
+<span id="mobileSourceBadge" class="sm:hidden inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-medium bg-blush-100 text-blush-600 border border-blush-200">Demo Mode</span>
+<button id="refreshSheetBtn" class="inline-flex items-center gap-1 text-[11px] font-medium text-blush-600 hover:text-ink transition-colors"><i data-lucide="refresh-cw" class="w-3 h-3"></i> Sync</button>
+</div>
+</div>
+</section>
+
+<div id="localPreviewBanner" class="hidden bg-amber-50 border-b border-amber-200 text-amber-950">
+<div class="max-w-6xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+<div class="flex items-center gap-2 font-medium"><i data-lucide="eye" class="w-4 h-4 text-amber-700"></i><span>Local Preview Only (Not Live for Customers)</span></div>
+<div class="flex items-center gap-2">
+<button id="addLocalItemBtn" class="px-3 py-1 rounded-full bg-amber-900 text-ivory font-medium hover:bg-amber-800">+ Add Preview Item</button>
+<button id="exitLocalPreviewBtn" class="px-2.5 py-1 rounded-full border border-amber-300 hover:bg-amber-100">Exit</button>
+</div>
+</div>
+</div>
+
+<main class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+<section class="rounded-3xl bg-gradient-to-br from-blush-50 via-ivory to-blush-100/80 border border-blush-200/80 p-6 sm:p-10 mb-8 shadow-soft">
+<div class="max-w-2xl">
+<p class="text-[11px] font-semibold uppercase tracking-[0.22em] text-blush-600 mb-2">Live Stock Catalog · BDT (৳)</p>
+<h2 class="font-serif text-4xl sm:text-5xl font-semibold text-ink leading-[1.08] mb-3">Glow Naturally</h2>
+<p class="text-sm sm:text-base text-ink/75 leading-relaxed mb-5">Directly Shipped from Korea. Healthy skin barriers, calm hydration, and honest live stock.</p>
+<div class="flex flex-wrap items-center gap-2.5">
+<button id="downloadCsvBtn" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white hover:bg-blush-50 text-ink border border-blush-200 transition-colors"><i data-lucide="download" class="w-4 h-4 text-blush-600"></i> Download CSV Template</button>
+<button id="copyHeaderBtn" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white hover:bg-blush-50 text-ink border border-blush-200 transition-colors"><i data-lucide="copy" class="w-4 h-4 text-blush-600"></i> Copy Sheet Headers</button>
+<button id="toggleLocalPreviewBtn" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-sm font-medium text-ink/75 hover:text-ink underline underline-offset-4">Local Preview Editor</button>
+</div>
+</div>
+</section>
+
+<section class="space-y-3.5 mb-7">
+<div class="flex flex-col sm:flex-row gap-3 sm:items-center justify-between">
+<div class="relative flex-1 max-w-md">
+<i data-lucide="search" class="w-4 h-4 text-ink/45 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+<input id="searchInput" type="search" placeholder="Search K-beauty products..." class="w-full pl-10 pr-4 py-2.5 rounded-full bg-white border border-blush-200 text-sm text-ink placeholder:text-ink/45 focus:outline-none focus:ring-2 focus:ring-blush-500/40" />
+</div>
+<div class="flex items-center gap-2 text-xs text-ink/70"><span id="countSummary" class="font-medium text-ink">0 items</span><span>·</span><span id="lastSyncedLabel">Demo catalog</span></div>
+</div>
+<div id="categoryPills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+<div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+<button data-stock="All" class="stock-pill px-3.5 py-1.5 rounded-full text-xs font-medium bg-ink text-ivory">All Stock</button>
+<button data-stock="In Stock" class="stock-pill px-3.5 py-1.5 rounded-full text-xs font-medium bg-white text-ink/80 border border-blush-200 hover:bg-blush-50">In Stock</button>
+<button data-stock="Out of Stock" class="stock-pill px-3.5 py-1.5 rounded-full text-xs font-medium bg-white text-ink/80 border border-blush-200 hover:bg-blush-50">Out of Stock</button>
+<button data-stock="Coming Soon" class="stock-pill px-3.5 py-1.5 rounded-full text-xs font-medium bg-white text-ink/80 border border-blush-200 hover:bg-blush-50">Coming Soon</button>
+</div>
+</section>
+
+<div id="statusNotice" class="hidden mb-6 rounded-2xl px-4 py-3 text-xs sm:text-sm bg-blush-100 border border-blush-200 text-ink flex items-center justify-between gap-3">
+<span id="statusNoticeText"></span>
+<button onclick="document.getElementById('statusNotice').classList.add('hidden')" class="text-ink/60 hover:text-ink"><i data-lucide="x" class="w-4 h-4"></i></button>
+</div>
+
+<section id="productGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5"></section>
+<div id="emptyState" class="hidden text-center py-16 px-4 rounded-3xl bg-white/80 border border-blush-200">
+<p class="font-serif text-2xl text-ink mb-1">No matching products</p>
+<p class="text-sm text-ink/60 mb-4">Try another keyword, category, or stock filter.</p>
+<button id="resetFiltersBtn" class="px-4 py-2 rounded-full text-xs font-medium bg-ink text-ivory">Reset Filters</button>
+</div>
+</main>
+
+<footer class="border-t border-blush-200/80 bg-blush-50/70 py-8 px-4 text-center text-xs text-ink/65">
+<p class="font-serif text-lg text-ink">Cosmique Avenue</p>
+<p class="mt-0.5">Glow Naturally · Serving Dhaka, Savar, Ashulia &amp; Chattogram</p>
+</footer>
+<div id="setupModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-ink/45 backdrop-blur-xs">
+<div class="bg-ivory rounded-3xl max-w-lg w-full p-6 border border-blush-200 shadow-2xl max-h-[90vh] overflow-y-auto">
+<div class="flex items-center justify-between pb-3 mb-4 border-b border-blush-200">
+<div><h3 class="font-serif text-2xl font-semibold text-ink">Connect Google Sheet</h3><p class="text-xs text-ink/65">Saved in this browser</p></div>
+<button id="closeSetupBtn" class="p-2 -mr-2 rounded-full hover:bg-blush-100"><i data-lucide="x" class="w-5 h-5"></i></button>
+</div>
+<form id="setupForm" class="space-y-4">
+<div>
+<label class="block text-xs font-semibold text-ink mb-1">Published Google Sheets CSV URL</label>
+<input id="sheetCsvInput" type="url" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-blush-200 text-sm" />
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+<div><label class="block text-xs font-semibold text-ink mb-1">WhatsApp Number</label><input id="whatsappInput" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-blush-200 text-sm" /></div>
+<div><label class="block text-xs font-semibold text-ink mb-1">Messenger Slug</label><input id="messengerInput" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-blush-200 text-sm" /></div>
+</div>
+<div class="flex flex-wrap items-center justify-between gap-2 pt-2">
+<button type="button" id="clearSheetBtn" class="px-3.5 py-2 rounded-full text-xs font-medium border border-blush-200">Use Demo Data</button>
+<div class="flex items-center gap-2">
+<button type="button" id="cancelSetupBtn" class="px-4 py-2 rounded-full text-xs font-medium border border-blush-200">Cancel</button>
+<button type="submit" class="px-5 py-2 rounded-full text-xs font-medium bg-ink text-ivory">Save &amp; Sync</button>
+</div>
+</div>
+</form>
+</div>
+</div>
+
+<div id="guideModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-ink/45 backdrop-blur-xs">
+<div class="bg-ivory rounded-3xl max-w-xl w-full p-6 border border-blush-200 shadow-2xl max-h-[90vh] overflow-y-auto">
+<div class="flex items-center justify-between pb-3 mb-4 border-b border-blush-200">
+<div><h3 class="font-serif text-2xl font-semibold text-ink">কিভাবে লাইভে যাবেন</h3><p class="text-xs text-ink/65">Google Sheets + CSV + GitHub Pages</p></div>
+<button id="closeGuideBtn" class="p-2 -mr-2 rounded-full hover:bg-blush-100"><i data-lucide="x" class="w-5 h-5"></i></button>
+</div>
+<p class="text-xs text-ink/75">Headers: <code>product_name,category,price_bdt,qty,status,image_url,note</code></p>
+</div>
+</div>
+
+<div id="addLocalModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-ink/45 backdrop-blur-xs">
+<div class="bg-ivory rounded-3xl max-w-md w-full p-6 border border-blush-200 shadow-2xl">
+<div class="flex items-center justify-between pb-3 mb-4 border-b border-blush-200">
+<h3 class="font-serif text-2xl font-semibold text-ink">Add Local Preview Item</h3>
+<button id="closeAddLocalBtn" class="p-2 -mr-2 rounded-full hover:bg-blush-100"><i data-lucide="x" class="w-5 h-5"></i></button>
+</div>
+<form id="addLocalForm" class="space-y-3">
+<input id="locName" required placeholder="Product Name" class="w-full px-3.5 py-2 rounded-xl bg-white border border-blush-200 text-sm" />
+<div class="grid grid-cols-2 gap-2.5">
+<select id="locCategory" class="px-3 py-2 rounded-xl bg-white border border-blush-200 text-sm"><option>Sunscreen</option><option>Serum &amp; Ampoule</option><option>Toner</option><option>Essence</option><option>Moisturizer</option><option>Cleanser</option></select>
+<select id="locStatus" class="px-3 py-2 rounded-xl bg-white border border-blush-200 text-sm"><option>In Stock</option><option>Out of Stock</option><option>Coming Soon</option></select>
+</div>
+<div class="grid grid-cols-2 gap-2.5">
+<input id="locPrice" type="number" min="0" required placeholder="Price (BDT)" class="px-3.5 py-2 rounded-xl bg-white border border-blush-200 text-sm" />
+<input id="locQty" type="number" min="0" value="5" placeholder="Qty" class="px-3.5 py-2 rounded-xl bg-white border border-blush-200 text-sm" />
+</div>
+<input id="locImage" type="url" placeholder="Image URL (optional)" class="w-full px-3.5 py-2 rounded-xl bg-white border border-blush-200 text-sm" />
+<input id="locNote" placeholder="Short note (optional)" class="w-full px-3.5 py-2 rounded-xl bg-white border border-blush-200 text-sm" />
+<div class="flex justify-end gap-2 pt-2">
+<button type="button" id="cancelAddLocalBtn" class="px-4 py-2 rounded-full text-xs border border-blush-200">Cancel</button>
+<button type="submit" class="px-5 py-2 rounded-full text-xs bg-ink text-ivory font-medium">Add Preview Item</button>
+</div>
+</form>
+</div>
+</div>
+
+<div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-ink text-ivory text-xs font-medium shadow-xl toast-anim"><span id="toastText">Copied!</span></div>
+<script>
+const CSV_HEADERS = 'product_name,category,price_bdt,qty,status,image_url,note';
+const STORAGE_CONFIG_KEY = 'cosmique_config_v1';
+const STORAGE_LOCAL_KEY = 'cosmique_local_preview_v1';
+const DEFAULT_CONFIG = {
+sheetCsvUrl: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vR2N-p1X5G0AaBPM0YGSI4WCadHExL4iq2rN_sMI6DBhRG4DnvdcSJFuZTIsSgUlXzU_nz3nicWbUxx/pub?gid=0&single=true&output=csv',
+whatsapp: '8801861893552',
+messenger: ''
+};
+const CATEGORIES = ['All', 'Sunscreen', 'Serum & Ampoule', 'Toner', 'Essence', 'Moisturizer', 'Cleanser'];
+const DEMO_PRODUCTS = [
+{ product_name: 'SKIN1004 Madagascar Centella Ampoule (100ml)', category: 'Serum & Ampoule', price_bdt: 1650, qty: 14, status: 'In Stock', image_url: 'https://images.unsplash.com/photo-1617897903246-719242758050?auto=format&fit=crop&w=600&q=80', note: 'Calming barrier care' },
+{ product_name: 'Beauty of Joseon Relief Sun: Rice + Probiotics', category: 'Sunscreen', price_bdt: 1380, qty: 9, status: 'In Stock', image_url: 'https://images.unsplash.com/photo-1556228578-8c89e6adf883?auto=format&fit=crop&w=600&q=80', note: 'SPF50+ PA++++' }
+];
+let config = loadConfig(), products = [...DEMO_PRODUCTS], isLiveSheet = false, isLocalPreview = false, activeCategory = 'All', activeStock = 'All', searchQuery = '';
+
+function loadConfig() {
+try {
+const raw = localStorage.getItem(STORAGE_CONFIG_KEY);
+if (raw) {
+const p = JSON.parse(raw);
+return { sheetCsvUrl: p.sheetCsvUrl || DEFAULT_CONFIG.sheetCsvUrl, whatsapp: p.whatsapp || DEFAULT_CONFIG.whatsapp, messenger: p.messenger || DEFAULT_CONFIG.messenger };
+}
+} catch (_) {}
+return { ...DEFAULT_CONFIG };
+}
+function saveConfig() { try { localStorage.setItem(STORAGE_CONFIG_KEY, JSON.stringify(config)); } catch (_) {} }
+function showToast(msg) { const el = document.getElementById('toast'); document.getElementById('toastText').textContent = msg; el.classList.remove('hidden'); clearTimeout(showToast._t); showToast._t = setTimeout(() => el.classList.add('hidden'), 2200); }
+function showNotice(msg) { const bar = document.getElementById('statusNotice'); document.getElementById('statusNoticeText').textContent = msg; bar.classList.remove('hidden'); }
+function formatBDT(n) { return '৳' + (Number(n || 0)).toLocaleString('en-US'); }
+
+function parseCSV(text) {
+const rows = []; let row = [], cell = '', inQuotes = false;
+for (let i = 0; i < text.length; i++) {
+const ch = text[i], next = text[i + 1];
+if (ch === '"' && inQuotes && next === '"') { cell += '"'; i++; continue; }
+if (ch === '"') { inQuotes = !inQuotes; continue; }
+if (ch === ',' && !inQuotes) { row.push(cell.trim()); cell = ''; continue; }
+if ((ch === '\n' || ch === '\r') && !inQuotes) { if (ch === '\r' && next === '\n') i++; row.push(cell.trim()); if (row.some(c => c !== '')) rows.push(row); row = []; cell = ''; continue; }
+cell += ch;
+}
+if (cell.length || row.length) { row.push(cell.trim()); if (row.some(c => c !== '')) rows.push(row); }
+if (rows.length < 2) return [];
+const headers = rows[0].map(h => h.toLowerCase().replace(/\s+/g, '_'));
+return rows.slice(1).map((r, idx) => {
+const obj = {}; headers.forEach((h, i) => { obj[h] = r[i] ?? ''; });
+return { id: 'row_' + idx, product_name: obj.product_name || 'Untitled Product', category: obj.category || 'Serum & Ampoule', price_bdt: Number(String(obj.price_bdt || '0').replace(/[^0-9.]/g, '')) || 0, qty: Number(String(obj.qty || '0').replace(/[^0-9.]/g, '')) || 0, status: obj.status || 'In Stock', image_url: obj.image_url || '', note: obj.note || '' };
+});
+}
+
+async function syncProducts() {
+if (isLocalPreview) {
+try { const saved = JSON.parse(localStorage.getItem(STORAGE_LOCAL_KEY) || 'null'); products = (Array.isArray(saved) && saved.length) ? saved : DEMO_PRODUCTS.map((p, i) => ({ ...p, id: 'loc_' + i })); } catch (_) { products = DEMO_PRODUCTS.map((p, i) => ({ ...p, id: 'loc_' + i })); }
+isLiveSheet = false; updateBadges('Local Preview Only'); document.getElementById('lastSyncedLabel').textContent = 'Not live for customers'; renderAll(); return;
+}
+const csvUrl = (config.sheetCsvUrl || '').trim();
+if (!csvUrl) { products = DEMO_PRODUCTS.map((p, i) => ({ ...p, id: 'demo_' + i })); isLiveSheet = false; updateBadges('Demo Mode'); renderAll(); return; }
+try {
+const sep = csvUrl.includes('?') ? '&' : '?';
+const res = await fetch(`${csvUrl}${sep}_t=${Date.now()}`, { cache: 'no-store' });
+if (!res.ok) throw new Error('HTTP ' + res.status);
+const parsed = parseCSV(await res.text());
+if (!parsed.length) throw new Error('Empty CSV rows');
+products = parsed; isLiveSheet = true; updateBadges('Live Sheet Connected');
+document.getElementById('lastSyncedLabel').textContent = 'Synced ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+document.getElementById('statusNotice').classList.add('hidden');
+} catch (_) {
+isLiveSheet = false; updateBadges('Demo Fallback'); showNotice('Could not read the Google Sheet CSV.'); products = DEMO_PRODUCTS.map((p, i) => ({ ...p, id: 'demo_' + i }));
+}
+renderAll();
+}
+
+function updateBadges(label) {
+const d = document.getElementById('dataSourceBadge'), m = document.getElementById('mobileSourceBadge');
+d.textContent = label; m.textContent = label;
+const cls = isLiveSheet ? 'inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-emerald-50 text-emerald-800 border border-emerald-200' : 'inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-blush-100 text-blush-600 border border-blush-200';
+d.className = 'hidden sm:' + cls; m.className = 'sm:hidden ' + cls;
+}
+
+function renderCategoryPills() {
+const wrap = document.getElementById('categoryPills');
+wrap.innerHTML = CATEGORIES.map(cat => `<button data-cat="${cat}" class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap ${activeCategory === cat ? 'bg-blush-500 text-white' : 'bg-white text-ink/80 border border-blush-200'}">${cat}</button>`).join('');
+wrap.querySelectorAll('.cat-pill').forEach(btn => btn.addEventListener('click', () => { activeCategory = btn.dataset.cat; renderAll(); }));
+}
+
+function stockBadge(status) {
+const s = (status || '').toLowerCase();
+if (s.includes('out')) return '<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-rose-50 text-rose-700 border border-rose-200">Out of Stock</span>';
+if (s.includes('soon') || s.includes('pre')) return '<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-50 text-amber-800 border border-amber-200">Coming Soon</span>';
+return '<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200">In Stock</span>';
+}
+
+function buildOrderLinks(item) {
+const msg = encodeURIComponent(`Hi Cosmique Avenue! I'd like to order: ${item.product_name} (${formatBDT(item.price_bdt)})`);
+const waPhone = (config.whatsapp || '').replace(/[^0-9]/g, '');
+const waUrl = waPhone ? `https://wa.me/${waPhone}?text=${msg}` : '#';
+const slug = (config.messenger || '').trim().replace(/^@/, '');
+const fbUrl = slug ? `https://m.me/${encodeURIComponent(slug)}` : 'https://www.facebook.com/';
+return { waUrl, fbUrl };
+}
+
+function renderGrid() {
+const q = searchQuery.trim().toLowerCase();
+const filtered = products.filter(p => (activeCategory === 'All' || (p.category || '').toLowerCase() === activeCategory.toLowerCase()) && (activeStock === 'All' || (p.status || '').toLowerCase() === activeStock.toLowerCase()) && (!q || (p.product_name || '').toLowerCase().includes(q) || (p.category || '').toLowerCase().includes(q) || (p.note || '').toLowerCase().includes(q)));
+document.getElementById('countSummary').textContent = `${filtered.length} ${filtered.length === 1 ? 'item' : 'items'}`;
+const grid = document.getElementById('productGrid'), empty = document.getElementById('emptyState');
+if (!filtered.length) { grid.innerHTML = ''; empty.classList.remove('hidden'); return; }
+empty.classList.add('hidden');
+grid.innerHTML = filtered.map(item => {
+const fallback = `https://placehold.co/600x600/F6ECE9/A96B60?text=${encodeURIComponent(item.category || 'K-Beauty')}`;
+const { waUrl, fbUrl } = buildOrderLinks(item);
+const isOut = (item.status || '').toLowerCase().includes('out');
+return `<article class="bg-white rounded-2xl p-3 border border-blush-200/80 shadow-card flex flex-col justify-between"><div><div class="relative aspect-square rounded-xl overflow-hidden bg-blush-50 mb-3"><img src="${item.image_url || fallback}" onerror="this.onerror=null;this.src='${fallback}';" alt="${item.product_name}" class="w-full h-full object-cover ${isOut ? 'opacity-65' : ''}" /><div class="absolute top-2 left-2">${stockBadge(item.status)}</div></div><p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-blush-600 truncate">${item.category || 'K-Beauty'}</p><h3 class="text-xs sm:text-sm font-semibold text-ink leading-snug line-clamp-2 mt-0.5 min-h-[2.4rem]">${item.product_name}</h3>${item.note ? `<p class="text-[11px] text-ink/60 truncate mt-0.5">${item.note}</p>` : ''}<div class="flex items-baseline justify-between gap-2 mt-2"><span class="font-serif text-xl font-semibold text-ink">${formatBDT(item.price_bdt)}</span><span class="text-[11px] text-ink/60">Qty: ${item.qty}</span></div></div><div class="mt-3 pt-2.5 border-t border-blush-100 grid grid-cols-2 gap-1.5"><a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="py-2 px-2 rounded-full text-[11px] font-medium text-center bg-ink text-ivory hover:bg-blush-600 truncate">WhatsApp</a><a href="${fbUrl}" target="_blank" rel="noopener noreferrer" class="py-2 px-2 rounded-full text-[11px] font-medium text-center bg-blush-100 text-ink hover:bg-blush-200 truncate">Messenger</a></div></article>`;
+}).join('');
+lucide.createIcons();
+}
+
+function renderAll() {
+renderCategoryPills();
+document.querySelectorAll('.stock-pill').forEach(btn => { btn.className = `stock-pill px-3.5 py-1.5 rounded-full text-xs font-medium ${btn.dataset.stock === activeStock ? 'bg-ink text-ivory' : 'bg-white text-ink/80 border border-blush-200'}`; });
+renderGrid();
+}
+
+const setupModal = document.getElementById('setupModal'), guideModal = document.getElementById('guideModal'), addLocalModal = document.getElementById('addLocalModal');
+document.getElementById('openSetupBtn').addEventListener('click', () => { document.getElementById('sheetCsvInput').value = config.sheetCsvUrl || ''; document.getElementById('whatsappInput').value = config.whatsapp || ''; document.getElementById('messengerInput').value = config.messenger || ''; setupModal.classList.remove('hidden'); setupModal.classList.add('flex'); });
+const closeSetup = () => { setupModal.classList.add('hidden'); setupModal.classList.remove('flex'); };
+document.getElementById('closeSetupBtn').addEventListener('click', closeSetup); document.getElementById('cancelSetupBtn').addEventListener('click', closeSetup);
+document.getElementById('setupForm').addEventListener('submit', e => { e.preventDefault(); config.sheetCsvUrl = document.getElementById('sheetCsvInput').value.trim(); config.whatsapp = document.getElementById('whatsappInput').value.trim(); config.messenger = document.getElementById('messengerInput').value.trim(); saveConfig(); isLocalPreview = false; document.getElementById('localPreviewBanner').classList.add('hidden'); closeSetup(); syncProducts(); showToast('Saved & syncing...'); });
+document.getElementById('clearSheetBtn').addEventListener('click', () => { config.sheetCsvUrl = ''; document.getElementById('sheetCsvInput').value = ''; saveConfig(); closeSetup(); syncProducts(); showToast('Switched to Demo Mode'); });
+document.getElementById('openGuideBtn').addEventListener('click', () => { guideModal.classList.remove('hidden'); guideModal.classList.add('flex'); });
+document.getElementById('closeGuideBtn').addEventListener('click', () => { guideModal.classList.add('hidden'); guideModal.classList.remove('flex'); });
+document.getElementById('refreshSheetBtn').addEventListener('click', syncProducts);
+document.getElementById('downloadCsvBtn').addEventListener('click', () => { const lines = [CSV_HEADERS, ...DEMO_PRODUCTS.map(p => [p.product_name, p.category, p.price_bdt, p.qty, p.status, p.image_url, p.note].map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(','))]; const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' }); const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = 'cosmique-avenue-stock-template.csv'; a.click(); URL.revokeObjectURL(url); showToast('Downloaded CSV template'); });
+document.getElementById('copyHeaderBtn').addEventListener('click', () => { const ta = document.createElement('textarea'); ta.value = CSV_HEADERS; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); showToast('Copied CSV headers'); });
+document.getElementById('toggleLocalPreviewBtn').addEventListener('click', () => { isLocalPreview = true; document.getElementById('localPreviewBanner').classList.remove('hidden'); syncProducts(); });
+document.getElementById('exitLocalPreviewBtn').addEventListener('click', () => { isLocalPreview = false; document.getElementById('localPreviewBanner').classList.add('hidden'); syncProducts(); });
+document.getElementById('addLocalItemBtn').addEventListener('click', () => { addLocalModal.classList.remove('hidden'); addLocalModal.classList.add('flex'); });
+const closeAddLocal = () => { addLocalModal.classList.add('hidden'); addLocalModal.classList.remove('flex'); };
+document.getElementById('closeAddLocalBtn').addEventListener('click', closeAddLocal); document.getElementById('cancelAddLocalBtn').addEventListener('click', closeAddLocal);
+document.getElementById('addLocalForm').addEventListener('submit', e => { e.preventDefault(); const newItem = { id: 'loc_' + Date.now(), product_name: document.getElementById('locName').value.trim(), category: document.getElementById('locCategory').value, status: document.getElementById('locStatus').value, price_bdt: Number(document.getElementById('locPrice').value) || 0, qty: Number(document.getElementById('locQty').value) || 0, image_url: document.getElementById('locImage').value.trim(), note: document.getElementById('locNote').value.trim() }; products = [newItem, ...products]; localStorage.setItem(STORAGE_LOCAL_KEY, JSON.stringify(products)); closeAddLocal(); e.target.reset(); renderGrid(); showToast('Added to local preview'); });
+document.querySelectorAll('.stock-pill').forEach(btn => btn.addEventListener('click', () => { activeStock = btn.dataset.stock; renderAll(); }));
+document.getElementById('searchInput').addEventListener('input', e => { searchQuery = e.target.value; renderGrid(); });
+document.getElementById('resetFiltersBtn').addEventListener('click', () => { activeCategory = 'All'; activeStock = 'All'; searchQuery = ''; document.getElementById('searchInput').value = ''; renderAll(); });
+document.addEventListener('DOMContentLoaded', () => { syncProducts(); lucide.createIcons(); });
+</script>
 </body>
 </html>
+
